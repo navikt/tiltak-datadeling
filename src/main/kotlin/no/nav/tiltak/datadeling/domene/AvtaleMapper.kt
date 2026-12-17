@@ -10,6 +10,8 @@ import tools.jackson.module.kotlin.jacksonMapperBuilder
 class AvtaleMapper() {
     private val mapper: JsonMapper = jacksonMapperBuilder()
         .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+        // Hendelser for nye avtaler kan ha avtaleNr: null. Jackson 2 leste det som 0.
+        .configure(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES, false)
         .build()
 
     fun tilAvtale(value: String): Avtale =
