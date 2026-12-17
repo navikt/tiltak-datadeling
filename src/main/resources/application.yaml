@@ -29,21 +29,13 @@ spring:
       auto-offset-reset: earliest
     listener:
       ack-mode: manual
+      # Rett etter en deploy kan Kafka avvise appen før tilgangen til topicet er på plass.
+      # Da prøver listeneren igjen i stedet for å stoppe.
+      auth-exception-retry-interval: 30s
   application:
     name: tiltak-datadeling
   main:
     banner-mode: "off"
-  graphql:
-    path: '/graphql'
-    graphiql:
-      enabled: true
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: ${AZURE_OPENID_CONFIG_ISSUER}
-          jwk-set-uri: ${AZURE_OPENID_CONFIG_JWKS_URI}
-          audiences: ${AZURE_APP_CLIENT_ID}
 management:
   endpoints:
     web:
